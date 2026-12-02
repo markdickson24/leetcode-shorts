@@ -1,0 +1,82 @@
+slug: find-minimum-in-rotated-sorted-array
+number: 153
+title: Find Minimum in Rotated Sorted Array
+function_name: find_min
+hook:
+  top: Where's the drop?
+  bottom: Compare to the right end.
+  spoken_top: Where does it drop?
+  spoken_bottom: Just compare the middle to the right end.
+statement: |-
+  A sorted list was rotated.
+  Find its smallest number.
+array_arg: nums
+show_args: []
+example:
+  args: {nums: [11, 13, 15, 17, 2, 5, 7, 9]}
+  expected: 2
+tests:
+  - {args: {nums: [11, 13, 15, 17, 2, 5, 7, 9]}, expected: 2}
+  - {args: {nums: [3, 4, 5, 1, 2]}, expected: 1}
+  - {args: {nums: [4, 5, 6, 7, 0, 1, 2]}, expected: 0}
+  - {args: {nums: [11, 13, 15, 17]}, expected: 11}
+  - {args: {nums: [1]}, expected: 1}
+  - {args: {nums: [2, 1]}, expected: 1}
+  - {args: {nums: [1, 2]}, expected: 1}
+  - {args: {nums: [5, 1, 2, 3, 4]}, expected: 1}
+  - {args: {nums: [2, 3, 4, 5, 1]}, expected: 1}
+approaches:
+  - name: Binary search
+    template: binary_search
+    time: O(log n)
+    space: O(1)
+    code: |
+      def find_min(nums):
+          l, r = 0, len(nums) - 1
+          while l < r:
+              m = (l + r) // 2
+              if nums[m] > nums[r]: l = m + 1
+              else: r = m
+          return nums[l]
+    traced_code: |
+      def find_min(nums):
+          l, r = 0, len(nums) - 1
+          looks = 0
+          while l < r:
+              m = (l + r) // 2
+              looks += 1
+              if nums[m] > nums[r]:
+                  emit(l=l, r=r, m=m, line=3, label=f"{nums[m]} > {nums[r]}",
+                       detail="the drop is right of M: L = M + 1",
+                       say=f"{nums[m]} is bigger than {nums[r]},\nso the drop is after M." if looks == 1 else None)
+                  l = m + 1
+              else:
+                  emit(l=l, r=r, m=m, line=4, label=f"{nums[m]} < {nums[r]}",
+                       detail="M…R is sorted: R = M",
+                       say="M to R is sorted, but M\nitself could be the minimum." if looks == 2 else None)
+                  r = m
+          emit(l=l, r=r, m=l, line=5, label="L = R", hit=True, result=f"return {nums[l]}",
+               say=f"L and R meet. {looks} looks.")
+          return nums[l]
+    highlights: {}
+    intro: |-
+      If the middle beats the right end,
+      the drop is on the right.
+    verdict: |-
+      {steps} steps instead of scanning 8.
+      No target needed, just the drop.
+challenge: ""
+outro:
+  - |-
+    Halving every step,
+    so it's O(log n).
+  - |-
+    Why compare to the right end,
+    not the left? Tell me below.
+youtube:
+  title: Find the minimum of a ROTATED array in 3 looks #shorts
+  description: |-
+    LeetCode #153, Find Minimum in Rotated Sorted Array: compare the middle to the right end to see which side the drop is on, then drop the other half. O(log n) time.
+
+    #leetcode #coding #python #codinginterview #shorts
+  tags: [leetcode, binary search, rotated sorted array, coding interview, python, algorithms]

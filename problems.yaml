@@ -14,5 +14,6 @@
 
 - {slug: binary-search, number: 704, title: Binary Search, templates: [binary_search]}
 - {slug: search-in-rotated-sorted-array, number: 33, title: Search in Rotated Sorted Array, templates: [binary_search]}
+- {slug: find-minimum-in-rotated-sorted-array, number: 153, title: Find Minimum in Rotated Sorted Array, templates: [binary_search]}
 
 # Ideas for later templates: tree_dfs, grid_bfs, dp_table, linked_list
